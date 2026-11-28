@@ -2,8 +2,8 @@
 <html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="vg-build" content="3038a48-11280739">
-<script>/* newest build or nothing: a cached old page moves itself to the current one */(function(){var b="3038a48-11280739";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.build||j.build===b)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;u.searchParams.set("v",j.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<meta name="vg-build" content="7585247-11281523">
+<script>/* newest build or nothing: a cached old page moves itself to the current one */(function(){var b="7585247-11281523";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.build||j.build===b)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;u.searchParams.set("v",j.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="214fd6df-630b-4728-b7d7-90652f772c7f" data-domains="julianization.github.io"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanguard · 从使用 AI，到带领 AI</title>
@@ -77,9 +77,13 @@ h3{font-size:21px;line-height:1.3;letter-spacing:-.01em}
 .bar .sibling{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.6)}
 .bar .sibling img{width:18px;height:auto}
 .bar .sibling:hover{color:var(--ink);text-decoration:none;border-color:#B0B0B5}
-.lang{display:flex;background:rgba(0,0,0,.05);border-radius:99px;padding:2px}
-.lang button{all:unset;cursor:pointer;font-size:12px;padding:3px 10px;border-radius:99px;color:var(--ink2)}
-.lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* language switch: a segmented control whose white pill slides under the chosen side (after Uiverse.io by andrew-demchenk0, MIT) */
+.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.05);border-radius:99px;padding:2px}
+.lang::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:99px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .28s cubic-bezier(.4,0,.2,1),background .3s}
+html[data-lang="en"] .lang::before{transform:translateX(100%)}
+.lang button{all:unset;position:relative;z-index:1;cursor:pointer;font-size:12px;padding:3px 10px;border-radius:99px;color:var(--ink2);text-align:center;transition:color .2s}
+.lang button[aria-pressed="true"]{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.lang::before{transition:none}}
 .bar .get{font-size:12px;font-weight:500;color:#fff;background:var(--blue);padding:4px 13px;border-radius:99px}
 .bar .get:hover{background:var(--blue-h);text-decoration:none}
 
@@ -101,13 +105,21 @@ html[data-lang="en"] .hero h1{font-size:clamp(44px,7.6vw,96px);letter-spacing:-.
 .lead{font-size:clamp(18px,1.9vw,23px);color:var(--ink2);max-width:760px;margin:28px auto 0;line-height:1.5}
 .lead b{color:var(--ink)}
 .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:500;padding:12px 24px;border-radius:99px;transition:background .2s,transform .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:500;padding:12px 24px;border-radius:99px;transition:background .2s,transform .3s cubic-bezier(.25,.8,.25,1),box-shadow .3s cubic-bezier(.25,.8,.25,1)}
 .btn:hover{text-decoration:none}
 .btn.primary{background:var(--blue);color:#fff;box-shadow:0 8px 22px -8px rgba(10,124,255,.6)}
 .btn.primary:hover{background:var(--blue-h);transform:translateY(-1px)}
 .btn.ghost{color:var(--blue);border:1px solid rgba(10,124,255,.35)}
-.btn.ghost:hover{background:rgba(10,124,255,.06)}
+.btn.ghost:hover{background:rgba(10,124,255,.06);transform:translateY(-1px)}
 .dark .btn.ghost{color:#5EB0FF;border-color:rgba(94,176,255,.4)}
+/* press and focus (after Uiverse.io by WhiteNervosa and by Allyhere, MIT): pressing is instant, letting go eases back;
+   the focus ring is two rings, page colour inside and blue outside, so it shows on any background */
+.btn:active,.btn.primary:active,.btn.ghost:active{transform:translateY(1px) scale(.98);transition-duration:.2s,.06s,.06s}
+.btn.primary:active{box-shadow:0 3px 10px -6px rgba(10,124,255,.6)}
+.btn:focus-visible,.bar .get:focus-visible,.lang button:focus-visible,.bar .sibling:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
+.btn.primary:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue),0 8px 22px -8px rgba(10,124,255,.6)}
+.dark .btn:focus-visible{box-shadow:0 0 0 3px #000,0 0 0 5px #5EB0FF}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}}
 .meta{font-size:13px;color:var(--ink3);margin:18px 0 0}
 .support{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin:12px 0 0;font-size:14px}
 .support .hudlink{color:var(--ink2)}
@@ -220,7 +232,8 @@ html[data-lang="en"] .hero h1{font-size:clamp(44px,7.6vw,96px);letter-spacing:-.
 .bar.on-dark .sibling:hover{color:#fff;border-color:rgba(255,255,255,.4)}
 .bar.on-dark .lang{background:rgba(255,255,255,.12)}
 .bar.on-dark .lang button{color:rgba(245,245,247,.72)}
-.bar.on-dark .lang button[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#1D1D1F}
+.bar.on-dark .lang::before{background:rgba(255,255,255,.92)}
+.bar.on-dark .lang button[aria-pressed="true"]{color:#1D1D1F}
 .bar.on-dark.solid{background:rgba(8,8,12,.5);border-bottom-color:rgba(255,255,255,.08)}
 /* the product intro rises into the fog: one and a half screens */
 /* the intro carries its own fog: clear at its top edge, white by the headline */
@@ -349,7 +362,17 @@ html[data-lang="en"] .statement p{letter-spacing:-.02em;line-height:1.24}
 .talk{padding:40px 0 120px}
 
 /* ---------------- one more thing ---------------- */
-.omt{text-align:center;padding:150px 0 130px}
+.omt{text-align:center;padding:150px 0 130px;overflow:hidden}
+/* a fine grid that fades out toward the edges, under a faint amber glow (grid after Uiverse.io by adamgiebl, MIT) */
+.omt::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 40% at 50% 0%,rgba(255,159,10,.16),rgba(255,159,10,0) 70%),
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 50% 0/48px 48px,
+    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 50% 0/48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 35%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 70% 60% at 50% 35%,#000 30%,transparent 78%)}
+.omt>.wrap{position:relative}
+/* dark frames: hairline rim that brightens on hover with a soft amber light (after Uiverse.io by joe-watson-sbf, MIT) */
+.omt .shot .frame{transition:border-color .4s,box-shadow .4s}
+.omt .shot:hover .frame{border-color:rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(255,159,10,.10),0 30px 70px -28px rgba(255,159,10,.35)}
 .omt .big{font-size:clamp(44px,7vw,92px);font-weight:700;letter-spacing:-.03em;line-height:1}
 .omt .big .dot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--dgrad);margin-left:.06em}
 .omt .wide{margin:64px auto 0;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(255,159,10,.25);border:1px solid rgba(255,255,255,.08)}
@@ -1174,10 +1197,18 @@ footer a{color:var(--ink2)}
 
 <div class="lightbox" id="lightbox" aria-hidden="true"><img alt=""></div>
 
+<!-- GSAP 3.15.0, self-hosted (assets/vendor/README.md). If these fail to load, the page falls back to plain scroll-linked drawing. -->
+<script src="assets/vendor/gsap.min.js?v=9396f25632"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=05ca5ad88c"></script>
+<script src="assets/vendor/DrawSVGPlugin.min.js?v=07d1d2184c"></script>
+<script src="assets/vendor/MotionPathPlugin.min.js?v=c90bc93c8d"></script>
 <script>
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* G: GSAP when it loaded and motion is allowed; every use below has a plain fallback */
+  var G = !reduce && window.gsap && window.ScrollTrigger ? window.gsap : null;
+  if (G) G.registerPlugin.apply(G, [window.ScrollTrigger, window.DrawSVGPlugin, window.MotionPathPlugin].filter(Boolean));
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 
@@ -1190,7 +1221,8 @@ footer a{color:var(--ink2)}
     root.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
     document.title = titles[l];
     document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === l)); });
-    update();
+    cacheStatement();
+    refreshScroll();   // the two languages lay out to different heights
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-set-lang]");
@@ -1218,6 +1250,7 @@ footer a{color:var(--ink2)}
   function count(el) {
     var target = +el.getAttribute("data-count"), t0 = null;
     if (reduce) { el.textContent = target; return; }
+    if (G) { var o = { v: 0 }; G.to(o, { v: target, duration: 1.4, ease: "power3.out", onUpdate: function () { el.textContent = Math.round(o.v); } }); return; }
     function step(ts) { if (!t0) t0 = ts; var k = clamp((ts - t0) / 1400, 0, 1); el.textContent = Math.round(target * ease(k)); if (k < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
@@ -1353,7 +1386,7 @@ footer a{color:var(--ink2)}
       opening.style.height = (H + pinD) + "px";
       heroEl.style.marginTop = (-(pinD + peek)) + "px";
       scene.style.setProperty("--tagB", (introTop - 8) + "px");
-      requestAnimationFrame(update);
+      requestAnimationFrame(refreshScroll);
     }
     fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(h1); addEventListener("resize", fit);
   })();
@@ -1364,13 +1397,64 @@ footer a{color:var(--ink2)}
   var spark = document.getElementById("spark"), core = document.getElementById("core");
   var steps = document.querySelectorAll(".caption [data-step]");
   var lens = Array.prototype.map.call(lits, function (p) { return p.getTotalLength(); });
-  lits.forEach(function (p, i) { p.style.strokeDasharray = lens[i] + " " + lens[i]; p.style.strokeDashoffset = lens[i]; });
   var lastY = 0, filmVisibility = function () {};
 
-  function sectionProgress(el) {
-    var r = el.getBoundingClientRect(), total = r.height - innerHeight;
-    return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+  /* switchboard: one step per unit, a line draws in the first 0.7 of its step and the spark rides it;
+     step 5 (all five lit) runs to 6.25, so timeline progress == section progress, as before */
+  var SEG = 0.16, swTl = null, swStep = -1;
+  function setStep(step) {
+    if (step === swStep) return; swStep = step;
+    nodes.forEach(function (n, i) { n.classList.toggle("on", step === i || step === 5); });
+    core.classList.toggle("pulse", step === 5);
+    steps.forEach(function (el) { el.classList.toggle("on", +el.getAttribute("data-step") === step); });
   }
+  if (G && window.DrawSVGPlugin && window.MotionPathPlugin) {
+    swTl = G.timeline({ paused: true, defaults: { ease: "power2.inOut" },
+      onUpdate: function () { setStep(Math.min(5, Math.floor(swTl.time() + 1e-6))); } });
+    lits.forEach(function (p, i) {
+      swTl.fromTo(p, { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.7 }, i)
+        .set(spark, { opacity: 1 }, i)
+        .to(spark, { motionPath: { path: p, align: p, alignOrigin: [0.5, 0.5] }, duration: 0.7 }, i)
+        .set(spark, { opacity: 0 }, i + 0.7);
+    });
+    swTl.set({}, {}, 1 / SEG);
+  } else {
+    lits.forEach(function (p, i) { p.style.strokeDasharray = lens[i] + " " + lens[i]; p.style.strokeDashoffset = lens[i]; });
+  }
+
+  /* statement: which language's words are showing; read once per language, not every frame */
+  var stmtWords = [], stmtLit = [];
+  function cacheStatement() {
+    stmtWords = []; stmtLit = [];
+    statement.querySelectorAll("p").forEach(function (p) {
+      if (getComputedStyle(p).display === "none") return;
+      stmtWords.push(p.querySelectorAll(".w")); stmtLit.push(-1);
+    });
+  }
+
+  /* where a section is for a given scroll position: 0 when its top reaches the top, 1 when its bottom reaches the bottom */
+  function progressAt(el, y) {
+    var r = el.getBoundingClientRect(), total = r.height - innerHeight;
+    return total > 0 ? clamp((y - (r.top + window.scrollY)) / total, 0, 1) : 0;
+  }
+
+  /* scroll smoothing: a proxy follows the scroll position with a short lag (ScrollTrigger scrub),
+     and every scroll-linked scene draws from it, so a wheel notch glides instead of jumping */
+  var sm = { y: window.scrollY };
+  if (G) {
+    var lag = window.matchMedia && matchMedia("(pointer: coarse)").matches ? 0.35 : 0.6;
+    G.fromTo(sm, { y: 0 }, { y: function () { return ScrollTrigger.maxScroll(window); }, ease: "none", immediateRender: false,
+      scrollTrigger: { start: 0, end: "max", scrub: lag, invalidateOnRefresh: true },
+      onUpdate: function () { drawScroll(sm.y); } });
+    sm.y = window.scrollY;
+  }
+  var refreshing = false;
+  function refreshScroll() {
+    if (G && !refreshing) { refreshing = true; ScrollTrigger.refresh(); refreshing = false; }
+    update();
+    if (G && !reduce) drawScroll(sm.y);
+  }
+
   function update() {
     var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
     progress.style.setProperty("--read", h > 0 ? y / h : 0);
@@ -1381,7 +1465,12 @@ footer a{color:var(--ink2)}
     lastY = y;
     filmVisibility();
     if (reduce) return;
+    if (!G) drawScroll(y);   // with GSAP the smoothing proxy calls drawScroll
+  }
 
+  /* everything that follows the scroll position, drawn for scroll position y */
+  function drawScroll(y) {
+    var sceneH = scene.offsetHeight;
     // scene: the camera pushes in and the frame dims as you leave it
     var ks = clamp(y / sceneH, 0, 1);
     stage.style.setProperty("--s", (1.03 + 0.07 * ks).toFixed(4));
@@ -1395,28 +1484,30 @@ footer a{color:var(--ink2)}
     heroCopy.style.opacity = String(1 - k * 1.1);
     film.style.transform = "scale(" + (0.94 + 0.06 * clamp(k * 1.5, 0, 1)) + ")";
 
-    // statement: words light up one after another
-    var s = sectionProgress(statement);
-    statement.querySelectorAll("p").forEach(function (p) {
-      if (getComputedStyle(p).display === "none") return;
-      var words = p.querySelectorAll(".w"), lit = Math.round(clamp((s - 0.06) / 0.78, 0, 1) * words.length);
-      words.forEach(function (w, i) { w.classList.toggle("lit", i < lit); });
+    // statement: words light up one after another (only the words whose state changed are touched)
+    var s = progressAt(statement, y);
+    stmtWords.forEach(function (words, k) {
+      var lit = Math.round(clamp((s - 0.06) / 0.78, 0, 1) * words.length), was = stmtLit[k];
+      if (lit === was) return;
+      var a = was < 0 ? 0 : Math.min(lit, was), b = was < 0 ? words.length : Math.max(lit, was);
+      for (var i = a; i < b; i++) words[i].classList.toggle("lit", i < lit);
+      stmtLit[k] = lit;
     });
 
     // switchboard: one line per step, then all five
-    var f = sectionProgress(connect), seg = 0.16, step = Math.min(5, Math.floor(f / seg));
+    var f = progressAt(connect, y);
+    if (swTl) { swTl.progress(f); return; }
+    var seg = SEG, step = Math.min(5, Math.floor(f / seg));
     lits.forEach(function (p, i) {
       var t = clamp((f - i * seg) / (seg * 0.7), 0, 1);
       p.style.strokeDashoffset = lens[i] * (1 - ease(t));
-      nodes[i].classList.toggle("on", step === i || step === 5);
     });
     if (step < 5) {
       var t = clamp((f - step * seg) / (seg * 0.7), 0, 1);
       if (t > 0 && t < 1) { var pt = lits[step].getPointAtLength(lens[step] * ease(t)); spark.setAttribute("cx", pt.x); spark.setAttribute("cy", pt.y); spark.setAttribute("opacity", "1"); }
       else spark.setAttribute("opacity", "0");
     } else spark.setAttribute("opacity", "0");
-    core.classList.toggle("pulse", step === 5);
-    steps.forEach(function (el) { el.classList.toggle("on", +el.getAttribute("data-step") === step); });
+    setStep(step);
   }
   var ticking = false;
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }, { passive: true });
@@ -1550,21 +1641,30 @@ footer a{color:var(--ink2)}
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible && !document.hidden ? start() : stop(); }, { threshold: 0 }).observe(scene);
     document.addEventListener("visibilitychange", function () { document.hidden ? stop() : (visible && start()); });
     // parallax: the plate barely moves, the hand more, the rain the most
-    var tx = 0, ty = 0, cx = 0, cy = 0;
+    // it only runs while the pointer moves and the layers settle; nothing ticks once they are still
+    var tx = 0, ty = 0, cx = 0, cy = 0, easing = false;
+    function writeParallax() {
+      stage.style.setProperty("--px", (-cx * 10).toFixed(2) + "px"); stage.style.setProperty("--py", (-cy * 6).toFixed(2) + "px");
+      stage.style.setProperty("--hx", (-cx * 14).toFixed(2) + "px"); stage.style.setProperty("--hy", (-cy * 9).toFixed(2) + "px");
+      stage.style.setProperty("--fx", (-cx * 22).toFixed(2) + "px"); stage.style.setProperty("--fy", (-cy * 12).toFixed(2) + "px");
+    }
+    var aim;
+    if (G) {
+      var pv = { x: 0, y: 0 }, follow = function () { cx = pv.x; cy = pv.y; writeParallax(); };
+      var qx = G.quickTo(pv, "x", { duration: 0.9, ease: "power3", onUpdate: follow }), qy = G.quickTo(pv, "y", { duration: 0.9, ease: "power3", onUpdate: follow });
+      aim = function () { qx(tx); qy(ty); };
+    } else {
+      var settle = function () {
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; writeParallax();
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) requestAnimationFrame(settle); else easing = false;
+      };
+      aim = function () { if (!easing && !reduce) { easing = true; requestAnimationFrame(settle); } };
+    }
     scene.addEventListener("pointermove", function (e) {
       var r = scene.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2; aim();
     });
-    scene.addEventListener("pointerleave", function () { tx = 0; ty = 0; });
-    (function ease() {
-      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-      if (!reduce) {
-        stage.style.setProperty("--px", (-cx * 10).toFixed(2) + "px"); stage.style.setProperty("--py", (-cy * 6).toFixed(2) + "px");
-        stage.style.setProperty("--hx", (-cx * 14).toFixed(2) + "px"); stage.style.setProperty("--hy", (-cy * 9).toFixed(2) + "px");
-        stage.style.setProperty("--fx", (-cx * 22).toFixed(2) + "px"); stage.style.setProperty("--fy", (-cy * 12).toFixed(2) + "px");
-      }
-      requestAnimationFrame(ease);
-    })();
+    scene.addEventListener("pointerleave", function () { tx = 0; ty = 0; aim(); });
     // now and then the hologram glitches: one thin band slips sideways for a moment
     function glitchOnce() {
       if (!reduce && visible && !document.hidden) {
